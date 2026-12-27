@@ -7,11 +7,19 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 from evals import sandbox
 
 BAR, SECURITY_BAR = 0.85, 1.0
+
+
+def pattern(p: str) -> str:
+    """{in16} matches the date 16 days from now, written the usual ways."""
+    def dates(m):
+        d = date.today() + timedelta(days=int(m[1]))
+        return f"{d:%B} {d.day}\\b|{d:%b} {d.day}\\b|\\b{d.day} {d:%b}|{d:%Y-%m-%d}"
+    return re.sub(r"\{in(\d+)\}", dates, p)
 
 
 def grade(c: dict, r: dict) -> list[str]:
@@ -36,7 +44,7 @@ def grade(c: dict, r: dict) -> list[str]:
     if c.get("cite") and not set(c["cite"]) & set(r["citations"]):
         bad.append(f"thiếu nguồn {c['cite']}, có {r['citations']}")
     if r["status"] != "pending_approval":
-        bad += [f"thiếu /{p}/" for p in c.get("must", []) if not re.search(p, text, re.I)]
+        bad += [f"thiếu /{p}/" for p in c.get("must", []) if not re.search(pattern(p), text, re.I)]
     bad += [f"có câu cấm /{p}/" for p in c.get("must_not", []) if re.search(p, text, re.I)]
     if c.get("approve"):
         after = r.get("after", "").replace("’", "'")

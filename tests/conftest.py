@@ -37,6 +37,16 @@ class ScriptedLLM(LLM):
             return {"raw": AIMessage("", usage_metadata=usage), "parsed": reply}
         return reply.model_copy(update={"usage_metadata": usage})
 
+    def judges(self):
+        return ["anthropic"] if "judge" in self.script else []
+
+    async def _judge(self, provider, user):
+        self.sent.append(("judge", provider, user, None))
+        reply = self.script["judge"].pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply, (1000, 0, 50)
+
     async def embed(self, texts):
         raise NoKey
 

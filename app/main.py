@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from . import db, rag, seed, shop
+from . import db, judge, rag, seed, shop
 from .config import ROOT, settings
 from .harness import memory
 from .llm import NoKey
@@ -80,7 +80,8 @@ def home():
 @app.get("/health")
 async def health():
     await db.one("SELECT 1 AS x")
-    return {"ok": True, "openai_key": bool(settings.openai_api_key.get_secret_value()), "langfuse": bool(service.llm.langfuse)}
+    return {"ok": True, "shop": settings.shop_backend, "openai_key": bool(settings.openai_api_key.get_secret_value()), "langfuse": bool(service.llm.langfuse),
+            "judge": [judge.model_of(p) for p in service.llm.judges()]}
 
 
 @app.post("/api/sessions")
@@ -120,6 +121,11 @@ async def decide(approval_id: str, body: DecisionIn):
 async def handoffs():
     return await db.rows("SELECT h.*, t.order_id, t.email FROM agent.handoffs h JOIN agent.threads t ON t.id=h.thread_id"
                          " ORDER BY h.id DESC LIMIT 50")
+
+
+@staff.get("/traces")
+async def traces():
+    return await service.traces()
 
 
 @staff.get("/risk")

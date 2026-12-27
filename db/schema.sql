@@ -64,3 +64,5 @@ ALTER TABLE agent.approvals ADD COLUMN IF NOT EXISTS facts jsonb NOT NULL DEFAUL
 ALTER TABLE agent.handoffs ADD COLUMN IF NOT EXISTS reason_en text;
 -- Cached results from an older layout are checked again.
 DELETE FROM agent.preflight WHERE content IS NULL OR (issues <> '[]' AND NOT issues->0 ? 'detail_en');
+ALTER TABLE agent.turns ADD COLUMN IF NOT EXISTS run text;
+ALTER TABLE agent.turns ADD COLUMN IF NOT EXISTS trace jsonb NOT NULL DEFAULT '[]';

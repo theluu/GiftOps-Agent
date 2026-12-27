@@ -33,8 +33,13 @@ jobs:
       - run: uv run python -m evals.run_preflight
       - name: Evals with the real model
         if: inputs.run_evals
-        env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
-        run: uv run python -m evals.run_agent
+        env:
+          OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"
+          ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"
+          GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
+        run: |
+          uv run python -m evals.run_agent
+          if [ -n "$ANTHROPIC_API_KEY$GEMINI_API_KEY" ]; then uv run python -m evals.run_judge; fi
 
   smoke:
     name: Full system in Docker

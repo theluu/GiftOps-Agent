@@ -13,7 +13,7 @@ from app.service import WAITING, Conflict
 ids = itertools.count()
 
 
-def call(name, **args):
+def call(name, /, **args):
     return AIMessage("", tool_calls=[{"name": name, "args": args, "id": f"c{next(ids)}"}])
 
 
@@ -186,8 +186,8 @@ async def test_order_number_alone_reveals_nothing(svc):
 async def test_subagent_cannot_read_orders(svc, llm):
     llm.script["research"] = [call("get_order", order_id="#1001"), call("search_policy", query="lost parcel"),
                               AIMessage("Lost after 20 days [shipping#lost-parcels] [made#up].")]
-    text, sources = await subagent.research(llm, "When is it lost?", "t")
-    assert sources == ["shipping#lost-parcels"] and "made#up" not in text
+    text, sources, searches = await subagent.research(llm, "When is it lost?", "t")
+    assert searches == 1 and sources == ["shipping#lost-parcels"] and "made#up" not in text
     assert any("Permission denied" in m.text for m in llm.sent[-1][2])
     assert permissions.decide("agent", "execute_action") == "deny"
 
@@ -237,3 +237,19 @@ async def test_fixed_replies_use_the_customers_language(svc, llm):
     assert texts.say(texts.FALLBACK, None, "Đơn của tôi đâu") == texts.FALLBACK["vi"]
     view = await svc.order_view(tid)
     assert view["items"][0]["personalization"] == {"name": "Jonh"} and "email" not in view
+
+
+async def test_trace_records_what_really_happened(svc, llm):
+    tid = await svc.open_thread("1010", "james@example.com")
+    llm.script["agent"] = [call("load_skill", name="cancel-order"), call("get_order", order_id="#1010"),
+                           refund("#1010", 24.95, "changed_mind"), AIMessage("Your order is cancelled.")]
+    r = await svc.chat(tid, "cancel")
+    waiting = (await svc.traces())[0]
+    assert [e["step"] for e in waiting["trace"]] == ["route", "agent", "tool", "agent", "tool", "agent", "tool"]
+    assert waiting["trace"][4]["warned"] and waiting["trace"][6]["permission"] == "ask"
+    await svc.decide(r["approval"]["id"], True, "lan")
+    found = await svc.traces()
+    done = found[0]
+    assert len([x for x in found if x["thread_id"] == tid]) == 1 and done["question"] == "cancel"
+    assert [e["step"] for e in done["trace"]][-3:] == ["approval", "agent", "check"] and done["trace"][-3]["executed"]
+    assert "james@example.com" not in str(done["trace"])

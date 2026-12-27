@@ -67,9 +67,10 @@ class Service:
         spent = await db.one("SELECT coalesce(sum(cost_usd),0)::float AS c FROM agent.llm_calls WHERE ref=%s AND created_at >= %s", tid, since)
         ms = int((time.perf_counter() - start) * 1000)
         await db.rows(
-            "INSERT INTO agent.turns (thread_id,question,answer,status,tier,intent,tools,citations,bad_citations,latency_ms,cost_usd,prompt_version)"
-            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", tid, question, answer, status, s.get("tier"), s.get("intent"),
-            s.get("used") or [], cites, s.get("checks") or 0, ms, spent["c"], s.get("prompt_version"))
+            "INSERT INTO agent.turns (thread_id,question,answer,status,tier,intent,tools,citations,bad_citations,latency_ms,cost_usd,prompt_version,run,trace)"
+            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", tid, question, answer, status, s.get("tier"), s.get("intent"),
+            s.get("used") or [], cites, s.get("checks") or 0, ms, spent["c"], s.get("prompt_version"), s.get("run"),
+            Jsonb(s.get("trace") or []))
         return {"status": status, "answer": answer, "citations": cites, "tools": s.get("used") or [], "tier": s.get("tier"),
                 "intent": s.get("intent"), "latency_ms": ms, "cost_usd": round(spent["c"], 6),
                 "approval": s["proposal"] if pending else None}
@@ -143,6 +144,18 @@ class Service:
         s = (await self.graph.aget_state(self._cfg(tid))).values
         return [{"role": "customer" if isinstance(m, HumanMessage) else "agent", "text": m.text} for m in s.get("messages", [])
                 if isinstance(m, HumanMessage) or (isinstance(m, AIMessage) and m.text and not m.tool_calls)]
+
+    async def traces(self) -> list[dict]:
+        """The latest questions with every step. A question that waited for approval is one entry, not two."""
+        return await db.rows("""
+            SELECT * FROM (
+              SELECT DISTINCT ON (t.run) t.id, t.run, t.thread_id, h.order_id, t.status, t.tier, t.intent, t.answer, t.trace, t.created_at,
+                (SELECT q.question FROM agent.turns q WHERE q.run = t.run AND q.question IS NOT NULL LIMIT 1) AS question,
+                (SELECT sum(q.cost_usd)::float FROM agent.turns q WHERE q.run = t.run) AS cost_usd,
+                (SELECT sum(q.latency_ms)::int FROM agent.turns q WHERE q.run = t.run) AS latency_ms
+              FROM agent.turns t JOIN agent.threads h ON h.id = t.thread_id
+              WHERE t.run IS NOT NULL ORDER BY t.run, t.id DESC) x
+            ORDER BY id DESC LIMIT 20""")
 
     async def risk(self) -> dict:
         found = []

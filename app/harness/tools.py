@@ -70,6 +70,8 @@ class propose_action(BaseModel):
 TOOLS = {t.__name__: t for t in (get_order, estimate_delivery, search_policy, research_policy, load_skill, remember,
                                  handoff_to_human, propose_action)}
 SCHEMAS = [convert_to_openai_tool(t) for t in TOOLS.values()]
+# Which MCP tools each agent tool uses. Shown in the trace.
+MCP = {"get_order": ["get_order"], "estimate_delivery": ["get_order"], "propose_action": ["get_order", "check_action"]}
 HIDDEN = {"email", "customer_name", "print_method"}
 
 
@@ -85,6 +87,7 @@ class Result(BaseModel):
     summary: str = ""
     facts: dict = {}  # what the approval screen shows next to the action
     handoff: bool = False
+    searches: int = 0  # by the sub-agent
 
 
 REASON_VI = {"misprint": "in sai", "damaged": "hàng hỏng", "lost": "thất lạc", "late": "giao trễ",
@@ -126,8 +129,8 @@ async def run(llm, ctx: Ctx, name: str, args: dict) -> Result:
                 found = await rag.search(llm, a.query)
                 return Result(text=data_block("policy", found) if found else "Nothing found", sources=[c["id"] for c in found])
             case "research_policy":
-                text, sources = await subagent.research(llm, a.question, ctx.thread_id)
-                return Result(text=data_block("policy", text), sources=sources)
+                text, sources, n = await subagent.research(llm, a.question, ctx.thread_id)
+                return Result(text=data_block("policy", text), sources=sources, searches=n)
             case "load_skill":
                 return Result(text=skills.load(a.name))
             case "remember":

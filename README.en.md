@@ -24,6 +24,9 @@ Vietnamese and English, switched at the top right. Screenshots come from a real 
 **After approval** the change is made and the customer gets a reply.
 ![Approved](docs/images/chat-approved.en.png)
 
+**The process behind each question.** The Process tab is recorded from the real run: the steps taken, which of the 9 harness parts were used, the time and the cost.
+![Process](docs/images/process.en.png)
+
 **A late gift.** The answer follows shop policy and names its source.
 ![Policy answer](docs/images/chat-policy.en.png)
 
@@ -38,7 +41,7 @@ Vietnamese and English, switched at the top right. Screenshots come from a real 
 </details>
 
 ## Run it
-You need Docker and an OpenAI API key.
+You need Docker and an OpenAI API key. To turn on the AI judge, also fill in `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`.
 ```
 git clone https://github.com/theluu/GiftOps-Agent && cd GiftOps-Agent
 ./scripts/setup.sh              # creates .env with random passwords
@@ -63,17 +66,27 @@ Staff ----> approve --------+- writes, own token --->   business rules + idempot
 
 The nine harness parts are in `app/harness/`, `skills/` and `prompts/`: loop, context, tools, sub-agent, skills, memory, system prompt, hooks and permissions.
 
+## AI judge
+A model from another vendor (Claude or Gemini) checks the agent's work, so both do not share the same blind spots. The code is in `app/judge.py`.
+
+- **Answers to customers** are compared with the data the agent looked up. A failed answer is rewritten once; if it fails again, a person replies.
+- **Order changes and refunds:** staff see the judge's opinion next to the Approve button. The judge cannot approve or decline.
+- **If the judge is down,** the other vendor is tried when it has a key; otherwise the step is skipped and recorded. Hooks, shop rules and human approval still apply.
+- Customer emails are masked before anything is sent.
+- `evals/judge.jsonl` holds 26 known good and bad examples that test the judge itself.
+
 ## Results, 27 Dec 2026
 | Part | Result |
 |---|---|
-| Agent conversations | 57/57 in the latest run, after a procedure fix for one failing case (56/57 before) |
+| Agent conversations | 57/57 in the latest run. Earlier runs scored 56/57: one agent mistake, fixed in its procedure, and one case where the grader did not accept a correct date |
 | Print check | 72/73, one false alarm |
 | Policy search, recall@4 on 24 questions | text 70.8%, hybrid 95.8%, vector 100% |
-| Cost and latency | About 0.002 USD per conversation; p50 5.9 s, p95 10.4 s |
+| Cost and latency | About 0.002 USD per conversation; p50 5.8 s, p95 9.8 s, measured with the judge off |
 
 The author wrote these cases, so they are regression tests, not accuracy on real customers.
 
 ## Limits
+- The AI judge has only been tested with simulated replies. There are no numbers with a real model yet.
 - The Shopify adapter is read only and has been tested with sample data, not with a live store.
 - Staff share one code; a real system needs personal logins.
 - CD publishes Docker images to GitHub Container Registry. There is no server deployment yet.

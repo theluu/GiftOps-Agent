@@ -24,6 +24,9 @@ Có tiếng Việt và tiếng Anh, chuyển ở góc phải trên. Ảnh chụp
 **Sau khi duyệt.** Đơn được sửa thành “John” và khách nhận câu trả lời.
 ![Chat sửa tên](docs/images/chat-approved.vi.png)
 
+**Quy trình của từng câu hỏi.** Tab Quy trình ghi lại lúc chạy thật: các bước đã đi, dùng phần nào trong 9 phần của harness, tốn bao nhiêu thời gian và tiền.
+![Quy trình](docs/images/process.vi.png)
+
 **Quà tới trễ.** Trả lời theo chính sách, có trích nguồn.
 ![Chat có trích nguồn](docs/images/chat-policy.vi.png)
 
@@ -38,7 +41,7 @@ Có tiếng Việt và tiếng Anh, chuyển ở góc phải trên. Ảnh chụp
 </details>
 
 ## Chạy
-Cần Docker và một OpenAI API key.
+Cần Docker và một OpenAI API key. Muốn bật giám khảo AI thì điền thêm `ANTHROPIC_API_KEY` hoặc `GEMINI_API_KEY`.
 ```
 git clone https://github.com/theluu/GiftOps-Agent && cd GiftOps-Agent
 ./scripts/setup.sh              # tạo .env với mật khẩu ngẫu nhiên
@@ -59,6 +62,15 @@ Nhân viên ──> duyệt ───────┴─ ghi, token riêng ─>  
          PostgreSQL + pgvector: trạng thái, chính sách, chi phí, độ trễ
 ```
 
+## Giám khảo AI (judge)
+Model của hãng khác (Claude hoặc Gemini) chấm việc của agent, để hai bên không mắc cùng một kiểu lỗi. Code ở `app/judge.py`.
+
+- **Câu trả lời cho khách:** so với dữ liệu agent đã tra. Không đạt thì agent viết lại một lần; vẫn không đạt thì chuyển cho nhân viên.
+- **Đề xuất đổi đơn hoặc hoàn tiền:** nhân viên thấy ý kiến của giám khảo cạnh nút Duyệt. Giám khảo không có quyền duyệt hay từ chối.
+- **Giám khảo mất kết nối:** thử hãng còn lại nếu có key, không thì bỏ qua và ghi lại. Hook, luật của shop và người duyệt vẫn chặn như cũ.
+- Email của khách được che trước khi gửi đi.
+- `evals/judge.jsonl` có 26 bài đúng, sai đã biết trước, để chấm chính giám khảo.
+
 ## 9 thành phần của harness
 | Thành phần | File | Điểm chính |
 |---|---|---|
@@ -78,6 +90,7 @@ uv run pytest                                   # không cần key
 cd mcp-server && npm test                       # luật tiền và luật sửa đơn
 uv run python -m evals.run_preflight [--llm]    # bắt lỗi nội dung in
 uv run python -m evals.run_retrieval            # so text, vector, hybrid
+uv run python -m evals.run_judge                # chấm giám khảo, cần key Anthropic hoặc Gemini
 uv run python -m evals.run_agent --limit 5      # thử nhanh
 uv run python -m evals.run_agent --compare v0   # 57 hội thoại, so hai prompt
 ```
@@ -86,10 +99,10 @@ Test và eval dùng database riêng, không đụng dữ liệu demo. Cần `uv 
 ### Kết quả đo ngày 27/12/2026
 | Phần | Kết quả |
 |---|---|
-| Hội thoại với agent | 57/57 ở lần chạy gần nhất, sau khi sửa quy trình cho một ca trượt (trước đó 56/57) |
+| Hội thoại với agent | 57/57 ở lần chạy gần nhất. Các lần trước đạt 56/57: một lỗi agent đã sửa quy trình, một ca do bộ chấm không nhận ngày đúng |
 | Kiểm tra nội dung in | 72/73, báo nhầm một ca |
 | Tìm chính sách, recall@4 trên 24 câu | text 70,8%, hybrid 95,8%, vector 100% |
-| Chi phí và độ trễ | Khoảng 0,002 USD mỗi hội thoại; p50 5,9 giây, p95 10,4 giây |
+| Chi phí và độ trễ | Khoảng 0,002 USD mỗi hội thoại; p50 5,8 giây, p95 9,8 giây, đo khi chưa bật giám khảo |
 
 Bộ ca do tác giả tự viết, nên đây là test hồi quy, không phải độ chính xác trên khách thật.
 
@@ -99,6 +112,7 @@ Mỗi lần push, GitHub Actions chạy lint, test Python, test MCP và eval kh�
 Eval với AI thật chạy bằng tay ở tab Actions, cần secret `OPENAI_API_KEY`.
 
 ## Giới hạn
+- Giám khảo AI mới kiểm tra bằng phản hồi giả lập, chưa có số đo với model thật.
 - Adapter Shopify chỉ đọc, mới kiểm tra bằng dữ liệu mẫu, chưa nối store thật.
 - Mã nhân viên dùng chung; bản thật cần đăng nhập từng người.
 - Bộ eval do tác giả tự viết; bản thật cần lấy từ hội thoại và lỗi in có thật.

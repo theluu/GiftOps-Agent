@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     model_fast: str = "gpt-6-luna"
     model_smart: str = "gpt-6.1-terra"
     model_embed: str = "text-embedding-3-small"
+    anthropic_api_key: SecretStr = SecretStr("")
+    gemini_api_key: SecretStr = SecretStr("")
+    judge_provider: str = "anthropic"  # used first when both keys are set
+    judge_model_anthropic: str = "claude-haiku-5-5"
+    judge_model_gemini: str = "gemini-3.5-flash-lite"
     daily_budget_usd: float = 2
     prompt_version: str = "v1"
     langfuse_public_key: str = ""
@@ -24,6 +29,7 @@ class Settings(BaseSettings):
     mcp_read_token: SecretStr
     mcp_write_token: SecretStr
     staff_key: SecretStr
+    shop_backend: str = "postgres"
     minutes_per_ticket: float = 6
 
     @property
