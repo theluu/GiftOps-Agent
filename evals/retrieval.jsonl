@@ -1,0 +1,24 @@
+{"query": "the cup came with the wrong name on it", "want": ["refunds#misprint-or-damage"]}
+{"query": "my gift showed up after the birthday", "want": ["refunds#late-delivery"]}
+{"query": "I spelled it wrong when ordering", "want": ["refunds#customer-typo"]}
+{"query": "I don't want it anymore", "want": ["refunds#change-of-mind"]}
+{"query": "when will I see the money on my card", "want": ["refunds#refund-timing"]}
+{"query": "how many days to France", "want": ["shipping#delivery-times"]}
+{"query": "is it slower around Christmas", "want": ["shipping#peak-season"]}
+{"query": "tracking has not moved for three weeks", "want": ["shipping#lost-parcels"]}
+{"query": "do I need to pay import tax", "want": ["shipping#customs-and-duties"]}
+{"query": "I moved house, change where it goes", "want": ["shipping#address-changes"]}
+{"query": "can I still edit the name", "want": ["personalization#changes-before-printing"]}
+{"query": "can you put a heart emoji", "want": ["personalization#characters-we-can-print"]}
+{"query": "how many letters fit", "want": ["personalization#text-length"]}
+{"query": "colors look different from the picture", "want": ["personalization#preview"]}
+{"query": "do I have to send the broken one back", "want": ["replacements#free-replacement"]}
+{"query": "how quickly does the new one ship", "want": ["replacements#replacement-speed"]}
+{"query": "microwave", "want": ["care#mugs"]}
+{"query": "washing machine temperature for the tee", "want": ["care#blankets-and-t-shirts"]}
+{"query": "do you sell my pictures", "want": ["privacy#photos-and-names"]}
+{"query": "erase my account information", "want": ["privacy#data-requests"]}
+{"query": "item arrived smashed", "want": ["refunds#misprint-or-damage", "replacements#free-replacement"]}
+{"query": "express delivery to Texas", "want": ["shipping#delivery-times"]}
+{"query": "special characters like é", "want": ["personalization#characters-we-can-print"]}
+{"query": "cancel before you make it", "want": ["refunds#change-of-mind"]}

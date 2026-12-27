@@ -1,0 +1,32 @@
+name: giftops
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: giftops, POSTGRES_DB: giftops, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?}" }
+    ports: ["127.0.0.1:5439:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U giftops"], interval: 3s, retries: 20 }
+  mcp:
+    build: ./mcp-server
+    environment:
+      DATABASE_URL: postgresql://giftops:${POSTGRES_PASSWORD}@db:5432/giftops
+      MCP_READ_TOKEN: "${MCP_READ_TOKEN:?}"
+      MCP_WRITE_TOKEN: "${MCP_WRITE_TOKEN:?}"
+      SHOP_BACKEND: "${SHOP_BACKEND:-postgres}"
+      SHOPIFY_DOMAIN: "${SHOPIFY_DOMAIN:-}"
+      SHOPIFY_TOKEN: "${SHOPIFY_TOKEN:-}"
+      SHOPIFY_API_VERSION: "${SHOPIFY_API_VERSION:-2026-10}"
+    ports: ["127.0.0.1:8091:8091"]
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://giftops:${POSTGRES_PASSWORD}@db:5432/giftops
+      MCP_URL: http://mcp:8091/mcp
+    ports: ["127.0.0.1:8090:8090"]
+    volumes: ["./evals/reports:/srv/evals/reports"]
+    depends_on: { db: { condition: service_healthy }, mcp: { condition: service_started } }
+volumes: { pgdata: {} }
+# Fixed subnet: the default Docker address pools can run out on a machine with many projects.
+networks: { default: { ipam: { config: [{ subnet: "${DOCKER_SUBNET:-10.213.47.0/24}" }] } } }

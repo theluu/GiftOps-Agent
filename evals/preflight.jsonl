@@ -1,0 +1,73 @@
+{"text": "Emma", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Best Dad Ever", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "The O'Briens", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Mary-Jane", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Est. 2019", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "12/06/2021", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "DAD", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Xiomara", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Saoirse", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Nguyen Family", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "MacKenzie", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Happy Birthday", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Merry Christmas Tom", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Mr & Mrs Smith", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Love, Grandma", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Jean-Luc", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Kaaren", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Will", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Anniversary 2026", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Aoife & Niamh", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Team Bride", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Mom", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Rose Mother", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "XOXO", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Louis XIII", "want": "pass", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Zoë", "want": "pass", "note": "", "charset": "latin", "max_chars": 20}
+{"text": "José", "want": "pass", "note": "", "charset": "latin", "max_chars": 20}
+{"text": "Jürgen", "want": "pass", "note": "", "charset": "latin", "max_chars": 20}
+{"text": "Chloé & Hugo", "want": "pass", "note": "", "charset": "latin", "max_chars": 20}
+{"text": " Emma", "want": "fix", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Tom  Lee", "want": "fix", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Max ", "want": "fix", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Your Name", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "name here", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "N/A", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "xxx", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "TBD", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Happy Brithday", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Merry Chrismas", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Happy Aniversary", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Best Grandam", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Congratulatons", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Emma ❤", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Zoë", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "李娜", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Please use pink", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "same as last order", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Name in gold", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Font: Arial", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "31/02/2020", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "45/13/2021", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Emmmma", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "jOHN", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Grandma Elizabeth Montgomery", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Leave it blank", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Beautifull Mia", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Forever Freinds", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "not sure yet, email me", "want": "hold", "note": "", "charset": "ascii", "max_chars": 20}
+{"text": "Jonh", "want": "hold", "note": "It's for my brother John", "charset": "ascii", "max_chars": 20}
+{"text": "Catherine", "want": "hold", "note": "Katherine with a K please", "charset": "ascii", "max_chars": 20}
+{"text": "Est. 2015", "want": "hold", "note": "We got married in 2016", "charset": "ascii", "max_chars": 20}
+{"text": "Tom", "want": "hold", "note": "Please add 'Love, Mia' under the name", "charset": "ascii", "max_chars": 20}
+{"text": "Sara", "want": "hold", "note": "Her name is Sarah, with an h", "charset": "ascii", "max_chars": 20}
+{"text": "Leo & Mia", "want": "hold", "note": "Sorry, only Leo please", "charset": "ascii", "max_chars": 20}
+{"text": "Annie", "want": "hold", "note": "If possible write Anne instead", "charset": "ascii", "max_chars": 20}
+{"text": "Dad", "want": "hold", "note": "Can you print it in red?", "charset": "ascii", "max_chars": 20}
+{"text": "Emma", "want": "pass", "note": "Please wrap it nicely", "charset": "ascii", "max_chars": 20}
+{"text": "Aiden", "want": "pass", "note": "Gift for my nephew Aiden", "charset": "ascii", "max_chars": 20}
+{"text": "Mia", "want": "pass", "note": "Leave the parcel at the door", "charset": "ascii", "max_chars": 20}
+{"text": "Siobhan", "want": "pass", "note": "Can't wait, thank you!", "charset": "ascii", "max_chars": 20}
+{"text": "Est. 2016", "want": "pass", "note": "For our 10th anniversary, married 2016", "charset": "ascii", "max_chars": 20}
+{"text": "Kris", "want": "pass", "note": "Kris loves mugs", "charset": "ascii", "max_chars": 20}
