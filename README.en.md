@@ -12,6 +12,11 @@ AI operations for a shop that sells personalized gifts to the US and Europe. All
 | Wrong name or text gets printed | Every order is checked before printing | Rules first, AI only reads notes |
 | Gifts arrive too late | Delivery dates are calculated; orders that express shipping can save come first | No AI |
 
+## Demo video
+[![GiftOps Agent demo video](docs/video/giftops-demo.gif)](docs/video/giftops-demo.mp4)
+
+The preview above plays at 3x speed. [Watch the full video (82 seconds, Vietnamese captions)](docs/video/giftops-demo.mp4), recorded from a real run with OpenAI on fictional order data.
+
 ## Interface
 Vietnamese and English, switched at the top right. Screenshots come from a real run with OpenAI.
 
