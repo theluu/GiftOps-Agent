@@ -12,6 +12,11 @@ AI vận hành cho shop quà cá nhân hoá bán sang Mỹ và châu Âu. Dữ l
 | In sai tên, sai nội dung | Quét đơn trước khi in | Luật trước, AI chỉ đọc ghi chú |
 | Quà tới trễ | Tính ngày giao, chỉ ra đơn cứu được bằng giao nhanh | Không dùng AI |
 
+## Video demo
+[![Video demo GiftOps Agent](docs/video/giftops-demo.gif)](docs/video/giftops-demo.mp4)
+
+Ảnh động trên chạy nhanh gấp 3. [Xem video đầy đủ (82 giây)](docs/video/giftops-demo.mp4), quay từ bản chạy thật với OpenAI trên dữ liệu đơn hàng giả.
+
 ## Giao diện
 Có tiếng Việt và tiếng Anh, chuyển ở góc phải trên. Ảnh chụp từ bản chạy thật với OpenAI, trên dữ liệu đơn hàng giả.
 
